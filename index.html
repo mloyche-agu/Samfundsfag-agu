@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samfundsfag AGU – elevportal</title>
+<style>
+:root{
+  --orange:#d86f2f;
+  --orange2:#f5a45d;
+  --purple:#5c3d78;
+  --green:#71875b;
+  --blue:#4e7896;
+  --ink:#263238;
+  --muted:#66736f;
+  --cream:#f7f2e9;
+  --paper:#fffdf9;
+  --line:#e7ded0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,253,249,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px;overflow-x:auto}
+.brand{font-weight:800;color:var(--orange);white-space:nowrap;margin-right:auto}
+.nav a{text-decoration:none;font-weight:700;font-size:.93rem;white-space:nowrap;padding:7px 10px;border-radius:999px}
+.nav a:hover{background:#f1e8dc}
+.hero{background:linear-gradient(135deg,#fff8ef 0%,#f8efe4 55%,#efe8f2 100%);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1180px;margin:auto;padding:64px 20px 52px;display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:center}
+.kicker{display:inline-block;background:var(--orange);color:white;font-weight:800;padding:7px 12px;border-radius:999px;font-size:.9rem}
+h1{font-size:clamp(2.3rem,5vw,4.5rem);line-height:.98;margin:18px 0 18px;color:var(--purple)}
+.lead{font-size:1.2rem;max-width:760px}
+.hero-card{background:var(--paper);border:2px solid #eadcc9;border-radius:24px;padding:26px;box-shadow:0 10px 28px rgba(60,45,35,.10)}
+.hero-card h3{margin-top:0;color:var(--orange)}
+.hero-card strong{color:var(--purple)}
+.wrap{max-width:1180px;margin:auto;padding:54px 20px}
+.section-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.section-num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:white;font-weight:900}
+h2{font-size:2rem;margin:0;color:var(--purple)}
+h3{color:var(--purple)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 5px 14px rgba(56,43,33,.06)}
+.card h3{margin-top:0}
+.card .icon{font-size:2rem}
+.quick .card{border-top:7px solid var(--orange)}
+.quick .card:nth-child(2){border-color:var(--purple)}
+.quick .card:nth-child(3){border-color:var(--green)}
+.quick .card:nth-child(4){border-color:var(--blue)}
+.btn{display:inline-block;margin-top:10px;text-decoration:none;background:var(--orange);color:white;font-weight:800;padding:10px 14px;border-radius:12px}
+.btn.secondary{background:var(--purple)}
+.sop{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.sop .card{min-height:230px}
+.sop .s{border-top:8px solid var(--green)}
+.sop .o{border-top:8px solid var(--blue)}
+.sop .p{border-top:8px solid var(--purple)}
+.big-letter{font-size:3rem;font-weight:900;float:right;opacity:.16}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.theme{border-radius:22px;padding:22px;color:white;min-height:300px}
+.theme:nth-child(1){background:#5d825f}
+.theme:nth-child(2){background:#c66d35}
+.theme:nth-child(3){background:#517b9f}
+.theme:nth-child(4){background:#66507c}
+.theme h3{color:white;margin-top:0;font-size:1.35rem}
+.theme .time{font-weight:800;opacity:.9}
+.pill{display:inline-block;padding:5px 9px;background:rgba(255,255,255,.16);border-radius:999px;font-size:.82rem;margin:3px 4px 3px 0}
+.note{background:#fff3e8;border-left:6px solid var(--orange);padding:16px 18px;border-radius:12px;margin:18px 0}
+.model-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.model-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px}
+.model-card h3{margin-top:0}
+.tags span{display:inline-block;background:#f0ece6;border-radius:999px;padding:5px 9px;margin:3px;font-size:.86rem}
+.sourcecheck{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.sourcecheck div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.92rem}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;position:relative}
+.step .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900}
+.products{display:flex;flex-wrap:wrap;gap:10px}
+.products span{background:#f2e9f5;border:1px solid #ddcee5;color:var(--purple);font-weight:800;border-radius:12px;padding:9px 12px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.level{background:var(--paper);border-radius:20px;padding:22px;border:2px solid var(--line)}
+.level.g{border-color:#7b9b72}.level.e{border-color:#5f89ad}.level.d{border-color:#7d64a0}
+.level h3{margin-top:0}
+.checklist{columns:2;column-gap:24px}
+.check{break-inside:avoid;background:var(--paper);border:1px solid var(--line);padding:10px 12px;border-radius:12px;margin:0 0 10px}
+.classroom{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.link-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.placeholder{display:inline-block;margin-top:8px;color:#8b6b57;background:#f7ede5;padding:6px 9px;border-radius:8px;font-size:.85rem}
+.footer{background:#2f2935;color:#f4edf7;padding:36px 20px;margin-top:50px}
+.footer-inner{max-width:1180px;margin:auto}
+small{color:var(--muted)}
+@media (max-width:900px){
+ .hero-inner{grid-template-columns:1fr}
+ .grid4,.timeline{grid-template-columns:repeat(2,1fr)}
+ .sop,.levels{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr}
+ .model-grid{grid-template-columns:1fr}
+ .sourcecheck{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+ .grid4,.timeline,.classroom{grid-template-columns:1fr}
+ .checklist{columns:1}
+ h2{font-size:1.6rem}
+}
+@media print{
+ .topbar{display:none}
+ body{background:white}
+ .wrap{padding:28px 18px}
+ .card,.model-card,.level,.link-card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <nav class="nav">
+    <div class="brand">SAMFUNDSFAG AGU</div>
+    <a href="#forside">Forside</a>
+    <a href="#aarshjul">Årshjul</a>
+    <a href="#modeller">Modeller</a>
+    <a href="#lopa">LOPA Scenekunst</a>
+    <a href="#opgaver">Opgaver</a>
+    <a href="#proeve">Prøve & portfolio</a>
+  </nav>
+</div>
+
+<header id="forside" class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="kicker">FGU • AGU • Samfundsfag</span>
+      <h1>Forstå samfundet omkring dig</h1>
+      <p class="lead">I samfundsfag undersøger vi problemer fra virkeligheden. Vi arbejder med mennesker, fællesskaber, økonomi, politik og samfund. Du lærer at bruge fagbegreber, modeller, kilder og din egen argumentation.</p>
+    </div>
+    <aside class="hero-card">
+      <h3>Den røde tråd</h3>
+      <p><strong>1. Se problemet</strong><br>Hvad sker der – og hvem bliver berørt?</p>
+      <p><strong>2. Brug fagligheden</strong><br>SØP, begreber, teori, kilder og data.</p>
+      <p><strong>3. Forklar og vurder</strong><br>Hvad betyder det, og hvilke løsninger findes?</p>
+      <p><strong>4. Brug det i praksis</strong><br>I LOPA omsætter vi viden til en ung stemme og et kreativt produkt.</p>
+    </aside>
+  </div>
+</header>
+
+<section class="wrap quick">
+  <div class="grid4">
+    <div class="card"><div class="icon">📅</div><h3>Mit årshjul</h3><p>Se årets fire temaer og hvad vi arbejder med.</p><a class="btn" href="#aarshjul">Se årshjul</a></div>
+    <div class="card"><div class="icon">🧠</div><h3>Modeller og fagbegreber</h3><p>Find SØP, teorier, kildekritik og støtte til analyse.</p><a class="btn secondary" href="#modeller">Se modeller</a></div>
+    <div class="card"><div class="icon">🎭</div><h3>LOPA Scenekunst</h3><p>Se hvordan samfundsfag bliver til podcast, film, monolog eller scene.</p><a class="btn" href="#lopa">Se LOPA</a></div>
+    <div class="card"><div class="icon">📁</div><h3>Opgaver og prøve</h3><p>Find hovedopgaver, synopsis, kriterier og prøvehjælp.</p><a class="btn secondary" href="#opgaver">Se opgaver</a></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><div class="section-num">SØP</div><h2>Den model vi bruger hele året</h2></div>
+  <p>SØP er vores faste arbejdsmodel. Den hjælper dig med at se en sag fra flere sider.</p>
+  <div class="sop">
+    <div class="card s"><div class="big-letter">S</div><h3>Sociologi</h3><p><strong>Hvad sker der mellem mennesker?</strong></p><p>Identitet, fællesskab, roller, normer, socialisering, trivsel, udenforskab og social arv.</p></div>
+    <div class="card o"><div class="big-letter">Ø</div><h3>Økonomi</h3><p><strong>Hvilken betydning har penge og ressourcer?</strong></p><p>Uddannelse, arbejde, ressourcer, ulighed, muligheder, barrierer, velfærd, behov og forbrug.</p></div>
+    <div class="card p"><div class="big-letter">P</div><h3>Politik</h3><p><strong>Hvad kan samfundet og politikerne gøre?</strong></p><p>Demokrati, medborgerskab, rettigheder, pligter, stat/kommune, politiske løsninger og interessekonflikter.</p></div>
+  </div>
+  <div class="note"><strong>Husk:</strong> På G kan du arbejde tydeligt med mindst to SØP-perspektiver i LOPA-synopsen. På E arbejder du med alle tre. På D arbejder du mere selvstændigt og kritisk og bruger teorier/modeller.</div>
+</section>
+
+<section id="aarshjul" class="wrap">
+  <div class="section-head"><div class="section-num">1</div><h2>Årshjul 2026–2027</h2></div>
+  <p>Samfundsfag er bygget op omkring fire store temaer. Alle temaer tager udgangspunkt i cases fra hverdagslivet og bruger SØP.</p>
+  <div class="timeline">
+    <div class="theme"><div class="time">Uge 32–41</div><h3>Identitet, fællesskab og socialisering</h3><p>Relationer, tilhørsforhold, ungdomsliv, roller, normer og socialisering.</p><span class="pill">Goffman</span><span class="pill">Mead</span><span class="pill">Giddens</span><span class="pill">Honneth</span><p><strong>Større produkt:</strong> synopsis + praksisbilag.</p></div>
+    <div class="theme"><div class="time">Uge 43–december</div><h3>Kultur, normer og samfund</h3><p>Normer, værdier, kulturmøder, social kontrol, regler og måder at leve sammen på.</p><span class="pill">Normer</span><span class="pill">Værdier</span><span class="pill">Kultur</span><span class="pill">Rettigheder</span><p><strong>Produkter:</strong> case, debat, lyd eller undersøgelse.</p></div>
+    <div class="theme"><div class="time">Januar–påske</div><h3>Medier, demokrati og digital deltagelse</h3><p>Demokrati, medborgerskab, medier, offentlig debat, ytringsfrihed og påvirkning.</p><span class="pill">Demokrati</span><span class="pill">Medier</span><span class="pill">Deltagelse</span><span class="pill">Kildekritik</span><p><strong>Større produkt:</strong> større opgave + praksisbilag.</p></div>
+    <div class="theme"><div class="time">Påske–uge 27</div><h3>Ulighed, livschancer og medborgerskab</h3><p>Social arv, ulighed, uddannelse, arbejde, velfærd, muligheder og deltagelse.</p><span class="pill">Bourdieu</span><span class="pill">Social arv</span><span class="pill">Velfærd</span><span class="pill">Ulighed</span><p><strong>Produkter:</strong> statistik/kilder, case, præsentation eller undersøgelse.</p></div>
+  </div>
+  <div class="note"><strong>Ny praksisramme:</strong> Det tidligere solur-spor er her erstattet af LOPA Scenekunst – <em>Unge stemmer i samfundet</em>. Samfundsfag undersøger problemet bag den unge stemme, og Scenekunst hjælper med at gøre den faglige viden levende.</div>
+</section>
+
+<section id="modeller" class="wrap">
+  <div class="section-head"><div class="section-num">2</div><h2>Modeller og fagbegreber</h2></div>
+  <div class="model-grid">
+    <div class="model-card">
+      <h3>👥 Sociologi</h3>
+      <p><strong>Goffman – roller:</strong> Vi opfører os forskelligt alt efter situation og publikum.</p>
+      <p><strong>Mead – spejling:</strong> Vi udvikler os gennem andres reaktioner og forventninger.</p>
+      <p><strong>Giddens – refleksiv identitet:</strong> I det moderne samfund skal vi hele tiden vælge og forme, hvem vi er.</p>
+      <p><strong>Bourdieu – kapital:</strong> Ressourcer kan være økonomiske, kulturelle og sociale.</p>
+      <p><strong>Honneth – anerkendelse:</strong> Mennesker har brug for at blive set og anerkendt.</p>
+    </div>
+    <div class="model-card">
+      <h3>🗳️ Demokrati, medborgerskab og medier</h3>
+      <p><strong>Demokrati:</strong> handler både om valg, deltagelse og at blive hørt.</p>
+      <p><strong>Medborgerskab:</strong> rettigheder, pligter, ansvar og deltagelse i fællesskaber.</p>
+      <p><strong>Medier:</strong> kan give unge en stemme og sætte problemer på dagsordenen.</p>
+      <div class="tags"><span>Hvem får taletid?</span><span>Hvem mangler?</span><span>Hvem påvirker?</span></div>
+    </div>
+    <div class="model-card">
+      <h3>💰 Økonomi, ulighed og velfærd</h3>
+      <p><strong>Social arv:</strong> fordele og ulemper kan gå videre fra forældre til børn.</p>
+      <p><strong>Ulighed:</strong> forskelle i ressourcer, indkomst, uddannelse og netværk.</p>
+      <p><strong>Velfærdsstat:</strong> samfundet hjælper gennem fx skole, støtte, sundhed og sociale ordninger.</p>
+      <p><strong>Velfærdstrekanten:</strong> velfærd kan komme fra stat, marked og civilsamfund.</p>
+      <p><strong>Konkurrencestat:</strong> fokus på uddannelse, arbejde og konkurrenceevne.</p>
+    </div>
+    <div class="model-card">
+      <h3>🔎 Kildekritik</h3>
+      <p>Du skal ikke bare finde kilder. Du skal kunne forklare, hvad de kan bruges til.</p>
+      <div class="sourcecheck">
+        <div><strong>Hvem?</strong><br>Hvem står bag?</div>
+        <div><strong>Hvad?</strong><br>Fakta, holdning, statistik eller erfaring?</div>
+        <div><strong>Hvornår?</strong><br>Er kilden aktuel?</div>
+        <div><strong>Interesse?</strong><br>Vil afsenderen overbevise?</div>
+        <div><strong>Brug?</strong><br>Hvad kan kilden bevise – og ikke bevise?</div>
+      </div>
+      <p><strong>D-niveau:</strong> vurder også styrker, svagheder og troværdighed.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lopa" class="wrap">
+  <div class="section-head"><div class="section-num">3</div><h2>LOPA Scenekunst – Unge stemmer i samfundet</h2></div>
+  <p><strong>Produktet viser den unge stemme. Samfundsfaget forklarer samfundsproblemet bag stemmen.</strong></p>
+  <div class="flow">
+    <div class="step"><div class="n">1</div><h3>Undersøg</h3><p>Hvilket problem oplever unge?</p></div>
+    <div class="step"><div class="n">2</div><h3>Brug faglighed</h3><p>SØP, begreber, teori, kilder og data.</p></div>
+    <div class="step"><div class="n">3</div><h3>Find stemmen</h3><p>Hvem oplever problemet – og hvordan?</p></div>
+    <div class="step"><div class="n">4</div><h3>Skab produkt</h3><p>Gør problemet levende gennem Scenekunst.</p></div>
+    <div class="step"><div class="n">5</div><h3>Forklar</h3><p>Hvilket samfundsproblem ligger bag produktet?</p></div>
+  </div>
+  <h3>Mulige kreative produkter</h3>
+  <div class="products"><span>Podcast</span><span>Interview</span><span>Monolog</span><span>Dialog</span><span>Lydfortælling</span><span>Kortfilm</span><span>Kampagnefilm</span><span>Scene/performance</span></div>
+
+  <div class="model-grid" style="margin-top:22px">
+    <div class="model-card">
+      <h3>Eksempel: unge og ensomhed</h3>
+      <p><strong>Kreativt produkt:</strong> en ung fortæller om at føle sig udenfor.</p>
+      <p><strong>Problemformulering:</strong> Hvorfor oplever nogle unge ensomhed, og hvilke muligheder har samfundet for at styrke fællesskab?</p>
+      <p><strong>S:</strong> fællesskab, identitet, trivsel.</p>
+      <p><strong>Ø:</strong> ressourcer, muligheder og barrierer.</p>
+      <p><strong>P:</strong> kommune, tilbud og politiske løsninger.</p>
+    </div>
+    <div class="model-card">
+      <h3>Synopsis bag produktet</h3>
+      <p>Indledning → problemformulering → metode/kilder → redegørelse → SØP-analyse → diskussion → kobling til produkt → konklusion.</p>
+      <p><strong>Hovedopgaven:</strong> ca. 6–8 sider med problemformulering, underspørgsmål, kilder, fagbegreber, SØP, diskussion og konklusion.</p>
+    </div>
+  </div>
+</section>
+
+<section id="opgaver" class="wrap">
+  <div class="section-head"><div class="section-num">4</div><h2>Opgaver</h2></div>
+  <p>Google Sites giver overblikket. Selve arbejdet og afleveringen ligger i Google Classroom.</p>
+  <div class="classroom">
+    <div class="link-card"><h3>📝 Aktuel temaupgave</h3><p>Her indsættes link til den aktuelle opgave i Classroom.</p><span class="placeholder">INDSÆT CLASSROOM-LINK</span></div>
+    <div class="link-card"><h3>🎭 LOPA – Unge stemmer</h3><p>Hovedopgave, idéark, produktspor og synopsis.</p><span class="placeholder">INDSÆT LOPA-LINK</span></div>
+    <div class="link-card"><h3>📄 Synopsis-skabelon</h3><p>Problemformulering, underspørgsmål, SØP, kilder, diskussion og konklusion.</p><span class="placeholder">INDSÆT SKABELON-LINK</span></div>
+    <div class="link-card"><h3>🔎 Kildekritik</h3><p>Støtteark til kilder, interview, statistik og kildevurdering.</p><span class="placeholder">INDSÆT STØTTEARK-LINK</span></div>
+  </div>
+</section>
+
+<section id="proeve" class="wrap">
+  <div class="section-head"><div class="section-num">5</div><h2>Prøve & portfolio</h2></div>
+  <h3>G/E/D – sådan arbejder du i LOPA-synopsen</h3>
+  <div class="levels">
+    <div class="level g"><h3>🟢 G</h3><p>Du beskriver et samfundsfagligt emne, bruger mindst 2 kilder/materialer, bruger enkelte fagbegreber og forklarer mindst 2 SØP-perspektiver.</p></div>
+    <div class="level e"><h3>🔵 E</h3><p>Du laver en tydelig problemformulering, bruger mindst 3 kilder/materialer, bruger alle tre SØP-perspektiver og diskuterer løsninger.</p></div>
+    <div class="level d"><h3>🟣 D</h3><p>Du bruger mindst 4 kilder/materialer, arbejder kritisk med kilder, bruger teorier/modeller og perspektiverer til samfundet og produktets budskab.</p></div>
+  </div>
+  <h3 style="margin-top:28px">Tjek før aflevering</h3>
+  <div class="checklist">
+    <div class="check">☐ Problemformulering</div>
+    <div class="check">☐ Underspørgsmål</div>
+    <div class="check">☐ SØP-analyse</div>
+    <div class="check">☐ Samfundsfaglige begreber</div>
+    <div class="check">☐ Diskussion og konklusion</div>
+    <div class="check">☐ Kilder bruges i teksten</div>
+    <div class="check">☐ Kilder står i litteraturlisten</div>
+    <div class="check">☐ Interview behandles kritisk</div>
+    <div class="check">☐ Produktet kobles til problemstillingen</div>
+    <div class="check">☐ Jeg kan forklare, hvad jeg har lært og mit næste skridt</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <strong>Samfundsfag AGU – elevportal</strong>
+    <p>Årshjul → emne → model → opgave → LOPA/praksis → kriterier → prøve.</p>
+    <small>Prototype til opbygning i Google Sites. Classroom bruges fortsat til selve opgaverne og afleveringerne.</small>
+  </div>
+</footer>
+
+</body>
+</html>
